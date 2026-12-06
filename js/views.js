@@ -169,16 +169,19 @@
   function renderLogin(demoMode, errorMsg) {
     let inputs = '';
     for (let i = 0; i < 6; i++) {
-      inputs += '<input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="pin-input" data-pin-idx="' + i + '" aria-label="PIN digit ' + (i + 1) + '" autocomplete="one-time-code">';
+      inputs += '<input type="password" inputmode="numeric" maxlength="1" class="pin-input" data-pin-idx="' + i + '" aria-label="PIN digit ' + (i + 1) + '" autocomplete="off">';
     }
     return '<main class="login-card">'
       + '<div class="login-logo" aria-label="Logo NgajiTrack">' + window.icon('book', 'ic-lg') + '</div>'
       + '<h1 class="login-title">NgajiTrack</h1>'
-      + '<p class="login-sub">Masukkan PIN Pengajar atau Staf</p>'
+      + '<p class="login-sub">Masukkan 6 Digit PIN Pengajar atau Staf</p>'
       + (errorMsg ? '<div class="login-error" role="alert">' + esc(errorMsg) + '</div>' : '')
-      + '<form id="pin-form">'
+      + '<form id="pin-form" novalidate>'
       + '<div class="pin-grid" role="group" aria-label="PIN 6 Digit">' + inputs + '</div>'
-      + '<button type="submit" id="btn-login-pin" class="btn btn-primary" style="width:100%;margin-bottom:14px;">Masuk</button>'
+      + '<label style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);margin:-10px 0 18px;cursor:pointer;">'
+      + '<input type="checkbox" id="toggle-pin-vis" style="width:16px;height:16px;accent-color:var(--primary);">'
+      + '<span>Tampilkan angka PIN</span></label>'
+      + '<button type="button" id="btn-login-pin" class="btn btn-primary" style="width:100%;margin-bottom:14px;">Masuk</button>'
       + '</form>'
       + '<button type="button" class="btn btn-sm" style="background:transparent;color:var(--primary);" data-action="lupa-pin">Lupa PIN?</button>'
       + (demoMode

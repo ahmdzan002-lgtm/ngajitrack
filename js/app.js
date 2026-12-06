@@ -169,6 +169,18 @@
   function bindLoginPinEvents() {
     const inputs = Array.from(document.querySelectorAll('.pin-input'));
     if (inputs[0]) inputs[0].focus();
+
+    async function triggerPinSubmit() {
+      const pin = inputs.map(function (i) { return i.value; }).join('');
+      if (pin.length < 6) {
+        const msg = 'Masukkan lengkap 6 digit angka PIN (baru terisi ' + pin.length + ' digit).';
+        toast(msg, 'error');
+        showLogin(msg);
+        return;
+      }
+      await submitLoginPin(pin);
+    }
+
     inputs.forEach(function (inp, idx) {
       inp.addEventListener('input', function () {
         inp.value = inp.value.replace(/[^\d]/g, '').slice(0, 1);
@@ -176,27 +188,38 @@
       });
       inp.addEventListener('keydown', function (e) {
         if (e.key === 'Backspace' && !inp.value && idx > 0) inputs[idx - 1].focus();
+        if (e.key === 'Enter') { e.preventDefault(); triggerPinSubmit(); }
       });
       inp.addEventListener('paste', function (e) {
         e.preventDefault();
         const txt = (e.clipboardData || window.clipboardData).getData('text').replace(/[^\d]/g, '').slice(0, 6);
         txt.split('').forEach(function (ch, i) { if (inputs[i]) inputs[i].value = ch; });
-        if (txt.length === 6) document.getElementById('pin-form').requestSubmit();
+        if (txt.length === 6) triggerPinSubmit();
       });
     });
 
+    const vis = document.getElementById('toggle-pin-vis');
+    if (vis) {
+      vis.addEventListener('change', function () {
+        inputs.forEach(function (inp) { inp.type = vis.checked ? 'text' : 'password'; });
+      });
+    }
+
+    const btn = document.getElementById('btn-login-pin');
+    if (btn) btn.addEventListener('click', triggerPinSubmit);
+
     const form = document.getElementById('pin-form');
     if (form) {
-      form.addEventListener('submit', async function (e) {
+      form.addEventListener('submit', function (e) {
         e.preventDefault();
-        await submitLoginPin(inputs.map(function (i) { return i.value; }).join(''));
+        triggerPinSubmit();
       });
     }
   }
 
   async function submitLoginPin(pin) {
     const btn = document.getElementById('btn-login-pin');
-    if (btn) { btn.disabled = true; btn.textContent = 'Memeriksa PIN...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Menghubungkan ke server...'; }
     const res = await window.NT_API.request('auth.loginPin', { pin: pin });
     if (res && res.success) {
       window.NT_API.saveSession(res.token, res.user);
@@ -208,7 +231,9 @@
       navigate(getRouteFromHash() || 'dashboard', false);
       toast('Selamat datang, ' + res.user.nama + '!', 'success');
     } else {
-      showLogin((res && res.message) || 'PIN salah.');
+      const errMsg = (res && res.message) || 'PIN salah atau gagal terhubung ke server.';
+      toast(errMsg, 'error');
+      showLogin(errMsg);
     }
   }
 

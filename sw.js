@@ -4,7 +4,7 @@
  * - Permintaan ke Google Apps Script (script.google.com / script.googleusercontent.com)
  *   TIDAK pernah diambil dari cache lokal agar data selalu segar.
  */
-const CACHE_NAME = 'ngajitrack-pwa-v1';
+const CACHE_NAME = 'ngajitrack-pwa-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
