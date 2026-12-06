@@ -899,8 +899,10 @@ html.dark .channel-opt.active { color: var(--primary-bright); }
   flex-direction: column;
   gap: 10px;
   max-width: 360px;
+  pointer-events: none;
 }
 .toast {
+  pointer-events: auto;
   padding: 12px 16px;
   border-radius: var(--radius-md);
   background: #1e1b4b;

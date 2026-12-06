@@ -1,19 +1,16 @@
 /**
- * Service Worker NgajiTrack PWA
- * - Menggunakan path relatif (./) agar kompatibel dengan GitHub Pages sub-folder.
- * - Permintaan ke Google Apps Script (script.google.com / script.googleusercontent.com)
- *   TIDAK pernah diambil dari cache lokal agar data selalu segar.
+ * Service Worker NgajiTrack PWA (Network-First untuk pembaruan instan)
  */
-const CACHE_NAME = 'ngajitrack-pwa-v2';
+const CACHE_NAME = 'ngajitrack-pwa-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './css/style.css',
-  './js/config.js',
-  './js/icons.js',
-  './js/api.js',
-  './js/views.js',
-  './js/app.js',
+  './css/style.css?v=3',
+  './js/config.js?v=3',
+  './js/icons.js?v=3',
+  './js/api.js?v=3',
+  './js/views.js?v=3',
+  './js/app.js?v=3',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -44,19 +41,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network-First agar update HTML/CSS/JS langsung aktif, fallback ke cache saat offline
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200 && res.type === 'basic') {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
-
