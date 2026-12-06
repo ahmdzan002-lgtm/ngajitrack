@@ -688,6 +688,89 @@
         await refreshBootstrap(true);
         toast('Data Demo dikembalikan ke kondisi awal.', 'success');
         break;
+
+      case 'seed-sample-data': {
+        target.disabled = true;
+        target.textContent = 'Mengisi data ke Google Sheets...';
+        try {
+          const today = window.NT_API.todayIso();
+          const ym = window.NT_API.currentPeriode();
+          const sampleSantri = [
+            { nama: 'Ahmad Fauzan', kelas: 'Kelas Sore', level: 'Iqra 4 · Hal. 12', noWa: '6281234567890', emailOrtu: 'budi.santoso@email.com', namaOrtu: 'Bpk. Budi Santoso', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Siti Aisyah', kelas: 'Kelas Sore', level: 'Juz 30 · An-Naba 1-15', noWa: '6281398765432', emailOrtu: 'ratna.wijaya@email.com', namaOrtu: 'Ibu Ratna Wijaya', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Muhammad Rizky', kelas: 'Kelas Sore', level: 'Iqra 3 · Hal. 24', noWa: '6285711223344', emailOrtu: 'hendra.kusuma@email.com', namaOrtu: 'Bpk. Hendra Kusuma', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Nadia Fatimah', kelas: 'Kelas Sore', level: 'Juz 30 · Al-Mulk 1-10', noWa: '6282155667788', emailOrtu: 'dewi.lestari@email.com', namaOrtu: 'Ibu Dewi Lestari', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Bagas Pratama', kelas: 'Kelas Sore', level: 'Iqra 5 · Hal. 08', noWa: '6281944332211', emailOrtu: 'agus.setiawan@email.com', namaOrtu: 'Bpk. Agus Setiawan', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Dina Kusuma', kelas: 'Kelas Sore', level: 'Iqra 2 · Hal. 19', noWa: '6281277889900', emailOrtu: 'sri.rahayu@email.com', namaOrtu: 'Ibu Sri Rahayu', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Zaki Hakim', kelas: 'Kelas Sore', level: 'Juz 30 · An-Naziat 1-20', noWa: '6281566778899', emailOrtu: 'irfan.hakim@email.com', namaOrtu: 'Bpk. Irfan Hakim', potonganTipe: '', potonganNilai: 0 },
+            { nama: 'Umar Al-Faruq', kelas: 'Kelas Sore', level: 'Iqra 4 · Hal. 05', noWa: '6281344556677', emailOrtu: 'faruq.family@email.com', namaOrtu: 'Bpk. Ahmad Faruq', potonganTipe: 'NOMINAL', potonganNilai: 50000 }
+          ];
+          const sids = [];
+          for (let i = 0; i < sampleSantri.length; i++) {
+            const sr = await window.NT_API.request('santri.save', sampleSantri[i], { isWrite: true });
+            if (sr && sr.data && sr.data.id) sids.push(sr.data.id);
+          }
+
+          if (state.data.episodes.length === 0) {
+            const sampleEps = [
+              { urutan: 1, kode: 'Ep. 1', judul: 'Makhraj Huruf Hijaiyah', deskripsi: 'Pengenalan tempat keluarnya huruf hijaiyah dasar dan latihan pelafalan.', status: 'Selesai', materi: [{ tipe: 'PDF', judul: 'Modul_Makhraj_Dasar.pdf', info: 'PDF · 1.1 MB', url: 'https://drive.google.com' }] },
+              { urutan: 2, kode: 'Ep. 2', judul: 'Hukum Nun Sukun & Tanwin', deskripsi: 'Mempelajari Idzhar, Idgham, Iqlab, dan Ikhfa beserta praktik ayat pendek.', status: 'Selesai', materi: [{ tipe: 'PDF', judul: 'Ringkasan_Nun_Sukun.pdf', info: 'PDF · 920 KB', url: 'https://drive.google.com' }] },
+              { urutan: 3, kode: 'Ep. 3', judul: "Mad Thabi'i", deskripsi: "Pengenalan panjang bacaan 2 harakat pada huruf Alif, Wawu, dan Ya' sukun.", status: 'Berjalan', materi: [{ tipe: 'PDF', judul: 'Modul_Mad_Thabii.pdf', info: 'PDF · 1.2 MB', url: 'https://drive.google.com' }] },
+              { urutan: 4, kode: 'Ep. 4', judul: 'Qalqalah', deskripsi: 'Mempelajari 5 huruf Qalqalah (Sughra & Kubra) pada Juz 30.', status: 'Terkunci', materi: [{ tipe: 'PDF', judul: 'Modul_Qalqalah.pdf', info: 'PDF · 840 KB', url: 'https://drive.google.com' }] }
+            ];
+            for (let j = 0; j < sampleEps.length; j++) {
+              await window.NT_API.request('episode.save', sampleEps[j], { isWrite: true });
+            }
+          }
+
+          await refreshBootstrap(true);
+          const allSids = sids.length ? sids : state.data.santri.map(function (s) { return s.id; });
+          const eps = state.data.episodes;
+          if (eps[0] && allSids.length) {
+            await window.NT_API.request('progres.saveEpisode', { episodeId: eps[0].id, santriIdsSelesai: allSids, tandaiEpisodeSelesai: true }, { isWrite: true });
+          }
+          if (eps[2] && allSids.length) {
+            await window.NT_API.request('progres.saveEpisode', { episodeId: eps[2].id, santriIdsSelesai: allSids.slice(0, 5), tandaiEpisodeSelesai: false }, { isWrite: true });
+          }
+
+          if (allSids.length) {
+            await window.NT_API.request('absensi.saveBatch', {
+              tanggal: today,
+              items: allSids.map(function (id, idx) {
+                return { santriId: id, status: idx === 2 ? 'I' : (idx === 5 ? 'A' : 'H') };
+              })
+            }, { isWrite: true });
+
+            await window.NT_API.request('jurnal.save', {
+              tanggal: today,
+              sesi: 'Sesi Sore 1 (15:30 - 16:45)',
+              episodeId: eps[2] ? eps[2].id : (eps[0] ? eps[0].id : ''),
+              episodeJudul: eps[2] ? (eps[2].kode + ': ' + eps[2].judul) : "Ep. 3: Mad Thabi'i",
+              materi: "Pengenalan panjang bacaan 2 harakat (Mad Thabi'i) & praktik bacaan surat Al-Ma'un.",
+              catatan: '6 santri hadir, 1 izin, 1 alpa.'
+            }, { isWrite: true });
+
+            await window.NT_API.request('nilai.save', { tanggal: today, santriId: allSids[0], jenis: 'Setoran', kelancaran: 5, tajwid: 4, catatan: 'Bacaan lancar, mad konsisten 2 harakat.' }, { isWrite: true });
+            if (allSids[1]) await window.NT_API.request('nilai.save', { tanggal: today, santriId: allSids[1], jenis: 'Setoran', kelancaran: 5, tajwid: 5, catatan: 'Hafalan An-Naba 1-15 mutqin.' }, { isWrite: true });
+            if (allSids[2]) await window.NT_API.request('nilai.save', { tanggal: today, santriId: allSids[2], jenis: 'Kuis', nilaiKuis: 85, catatan: 'Paham hukum nun sukun.' }, { isWrite: true });
+          }
+
+          await window.NT_API.request('tagihan.generateMonth', { periode: ym }, { isWrite: true });
+          await refreshBootstrap(true);
+          const unpaidBills = state.data.tagihan.filter(function (t) { return t.periode === ym && t.status !== 'Lunas'; });
+          for (let k = 0; k < Math.min(4, unpaidBills.length); k++) {
+            await window.NT_API.request('tagihan.markPaid', { tagihanId: unpaidBills[k].id, metode: k % 2 === 0 ? 'Transfer' : 'Tunai' }, { isWrite: true });
+          }
+
+          await refreshBootstrap(true);
+          toast('Contoh data lengkap berhasil diisi ke Google Sheets!', 'success');
+        } catch (err) {
+          toast('Gagal mengisi contoh data: ' + err.message, 'error');
+          target.disabled = false;
+          target.textContent = 'Isi Contoh Data Sekarang';
+        }
+        break;
+      }
     }
   });
 

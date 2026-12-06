@@ -222,7 +222,16 @@
     const shownEps = activeEps.length ? activeEps.slice(0, 2) : d.episodes.slice(0, 2);
     const isAdmin = state.user.role === 'admin';
 
-    return (isAdmin
+    const emptySeedBanner = (isAdmin && d.santri.length === 0)
+      ? '<section class="card card-highlight" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">'
+        + '<div><h2 class="card-title" style="margin-bottom:4px;">Database Masih Kosong</h2>'
+        + '<p style="color:var(--text-muted);font-size:13px;">Klik tombol di samping untuk langsung mengisi 8 santri contoh, 4 episode, absensi, jurnal, nilai, &amp; tagihan kas ke Google Sheets Anda.</p></div>'
+        + '<button type="button" class="btn btn-primary btn-pill" data-action="seed-sample-data">' + window.icon('plus', 'ic-sm') + '<span>Isi Contoh Data Sekarang</span></button>'
+        + '</section>'
+      : '';
+
+    return emptySeedBanner
+      + (isAdmin
       ? '<section class="grid-3" aria-label="Ringkasan Keuangan">'
         + '<div class="card metric-card"><div class="metric-top"><span class="metric-label">Total Tagihan (' + esc(per(ym)) + ')</span><div class="metric-icon mi-purple">' + window.icon('receipt') + '</div></div><div class="metric-value">' + esc(rp(totalTagihan)) + '</div></div>'
         + '<div class="card metric-card"><div class="metric-top"><span class="metric-label">Sudah Dibayar</span><div class="metric-icon mi-green">' + window.icon('checkBox') + '</div></div><div class="metric-value">' + esc(rp(sudahDibayar)) + '</div></div>'

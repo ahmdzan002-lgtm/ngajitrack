@@ -1,16 +1,16 @@
 /**
  * Service Worker NgajiTrack PWA (Network-First untuk pembaruan instan)
  */
-const CACHE_NAME = 'ngajitrack-pwa-v3';
+const CACHE_NAME = 'ngajitrack-pwa-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './css/style.css?v=3',
-  './js/config.js?v=3',
-  './js/icons.js?v=3',
-  './js/api.js?v=3',
-  './js/views.js?v=3',
-  './js/app.js?v=3',
+  './css/style.css?v=4',
+  './js/config.js?v=4',
+  './js/icons.js?v=4',
+  './js/api.js?v=4',
+  './js/views.js?v=4',
+  './js/app.js?v=4',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
