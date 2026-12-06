@@ -1,0 +1,25 @@
+{
+  "name": "NgajiTrack — Manajemen Kelas Ngaji",
+  "short_name": "NgajiTrack",
+  "description": "Aplikasi web manajemen kelas ngaji: absensi cepat, jurnal harian, kelas berepisode, penilaian, dan tagihan kas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f3ff",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NgajiTrack — Aplikasi Manajemen Kelas Ngaji</title>
+  <meta name="description" content="Aplikasi web manajemen kelas ngaji: absensi santri cepat, jurnal mengajar, kelas berepisode, penilaian, tagihan kas, dan pengingat WA/Email.">
+  <meta name="theme-color" content="#7c3aed">
+
+  <!-- Preconnect untuk kecepatan load font & GAS REST API -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- PWA Manifest & Icons (path relatif ./ agar aman di GitHub Pages) -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Layar Login PIN -->
+  <div id="login-view" class="login-screen" hidden></div>
+
+  <!-- Layar Verifikasi Kwitansi Publik (#kwitansi=...) -->
+  <div id="verify-view" class="login-screen" hidden></div>
+
+  <!-- Shell Utama Aplikasi (Sidebar Desktop + Topbar + Konten + Bottom Nav Mobile) -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama"></aside>
+
+    <div class="main-shell">
+      <header id="topbar" class="topbar"></header>
+      <div id="demo-banner" class="demo-banner" hidden></div>
+      <main id="page-content" class="page-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Navigation khusus Mobile (< 1024px) -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi Bawah"></nav>
+
+    <!-- Slide-over Menu Tambahan di Mobile -->
+    <div id="mobile-drawer" class="drawer-backdrop" hidden></div>
+  </div>
+
+  <!-- Root Modal & Toast (langsung di body agar tidak terjebak backdrop-filter) -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Script Modular (Urutan terjaga, tanpa framework berat) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/icons.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/views.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
+

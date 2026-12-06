@@ -1,0 +1,10 @@
+# Jangan pernah mengunggah kode backend Google Apps Script ke GitHub Pages publik
+backend/
+*.gs
+
+# Berkas sistem & editor
+.DS_Store
+Thumbs.db
+.vscode/
+PANDUAN_SETUP.md
+
