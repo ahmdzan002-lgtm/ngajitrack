@@ -931,18 +931,14 @@
     if (!sess || !sess.token) { showLogin(''); return; }
     state.user = sess.user;
 
-    // SWR: Render 0ms dari cache lokal seketika tanpa menunggu jaringan!
+    // SWR: Render 0ms dari cache lokal seketika, lalu validasi latar belakang
     const cached = window.NT_API.getCachedBootstrap();
     if (cached && cached.data) {
       document.getElementById('login-view').hidden = true;
       document.getElementById('app-shell').hidden = false;
       setDataPayload(cached.data, true);
       navigate(getRouteFromHash() || 'dashboard', false);
-      if (!window.NT_API.isDemoMode() && (Date.now() - (cached.ts || 0) > SWR_TTL_MS)) {
-        refreshBootstrap(true);
-      } else if (window.NT_API.isDemoMode()) {
-        refreshBootstrap(true);
-      }
+      refreshBootstrap(true);
     } else {
       const res = await window.NT_API.request('bootstrap', {});
       if (res && res.success && res.data) {
